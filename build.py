@@ -2,7 +2,8 @@
 """ONE DAY, ONE WORLD - the world news of Friday 27 November 2026 in one image.
 
 Draws a 1024x1024 front page with Pillow: masthead, a big date band, a large
-world map with numbered pins, a lead story, 15 more story cards and a ticker.
+world map with numbered pins, a lead story, 17 more story cards, an
+in-brief panel and a ticker.
 Run locally to (re)generate entry.png; the shipped main.py only copies
 entry.png to the output directory, using nothing but the standard library.
 Every story was verified against dated reporting of 27 Nov 2026 (see the
@@ -105,8 +106,8 @@ CONTINENTS = [
      (44, -22), (43, -18)],
 ]
 
-MAP_X0, MAP_Y0, MAP_X1, MAP_Y1 = 12, 176, 1012, 472
-LAT_TOP, LAT_BOT = 80, -60
+MAP_X0, MAP_Y0, MAP_X1, MAP_Y1 = 12, 164, 1012, 384
+LAT_TOP, LAT_BOT = 80, -58
 
 
 def project(lon, lat):
@@ -119,58 +120,71 @@ def project(lon, lat):
 # (number, place, headline, detail, lon, lat, pin_dx, pin_dy)
 STORIES = [
     (1, "UKRAINE", "Russian strikes hit rail, energy and homes in 9 regions",
-     "155 drones overnight into Friday - at least 1 killed, 6 wounded",
+     "Russia launched 155 drones overnight; air defences downed 110, but strikes hit 27 sites. PM Koretskyi: rail, energy and homes hit in 9 regions, 6 regions lost power, at least 1 killed and 6 wounded.",
      36.2, 49.9, 9, 3),
     (2, "BRUSSELS", "EU summit closes early Friday, no budget deal",
-     "Costa: 24 of 27 back the EUR 45bn Ukraine loan",
+     "After 12 hours of talks Costa called off Friday's session. 24 states back the EUR 45bn loan; 3 object.",
      4.35, 50.85, -6, -4),
     (3, "KYIV", "Zelenskyy: the US must press Putin harder",
-     "BBC interview aired Friday - 'friend' remark called strange",
+     "BBC interview broadcast Friday: Putin 'can't be a friend'. Kyiv wants Washington to press Moscow far harder.",
      30.52, 50.45, 0, 0),
     (4, "US EAST COAST", "Storm cleanup under way as the rain eases",
-     "Outages halved by Friday - 900,000+ at Thursday peak",
+     "Rain eased Friday and crews restored power to hundreds of thousands. Norfolk crews rescued 39 people and 2 dogs.",
      -74.0, 40.71, 0, 0),
     (5, "ISLAMABAD", "Pakistan & Turkey back Saudi under Mecca pact",
-     "Friday talks condemn Houthi attacks on the kingdom",
+     "The Mecca pact treats an attack on one as an attack on all. Erdogan completed Turkey's ratification on Friday.",
      73.14, 33.73, 0, 0),
     (6, "WELLINGTON", "NZ election deadlocked on the final count",
-     "Coalition holds 65 of 130 seats, one short - newcomers decide",
+     "Final official count: coalition 65 of 130, one short of a majority. The 7-seat Opportunity Party decides.",
      174.78, -41.29, 0, 0),
     (7, "CANARY ISLANDS", "8 migrants found dead on boat off El Hierro",
-     "Boat found Friday - 6 people airlifted to hospital",
+     "Found 39 nautical miles south of El Hierro, about 100 aboard. Arrivals hit a record 2,100 in a single day this week.",
      -18.0, 27.7, 0, 0),
     (8, "KARACHI", "Building collapse death toll rises to 8",
-     "About 10 still missing in the rubble in Pakistan",
+     "About 10 people remain missing as rescuers search the rubble. AP's Friday summary put the confirmed toll at 8.",
      67.0, 24.86, 0, 0),
     (9, "GULF OF OMAN", "US disables ship running its Iran blockade",
-     "Announced Friday - Tehran vows to keep Hormuz shut",
+     "CENTCOM said an aircraft hit the Pacific Archer's stern after it left Bandar Abbas. Tehran vowed to keep Hormuz shut.",
      58.5, 24.8, 0, 0),
     (10, "SHANGHAI", "Stocks jump on every continent",
-     "Wall Street's best week in a year - Shanghai +3.7%",
+     "Stocks jumped to close Wall Street's best week in over a year. Shanghai gained 3.7% and the S&P 500 rose 1.6%.",
      121.47, 31.23, 0, 0),
     (11, "CHICAGO", "Black Friday brings the shoppers back",
-     "Record spending tipped despite inflation worries",
+     "Shoppers hunted necessities as well as gifts, with AI tools steering spending. Weeks of hot deals tipped record spending.",
      -87.63, 41.88, 0, 0),
     (12, "MEDITERRANEAN", "Russian flotilla turns back from Libya",
-     "Ukrainian sea drones sank a Russian corvette at Benghazi",
+     "Three sources told Reuters the convoy turned around in the Mediterranean. A second flotilla paused off Algeria.",
      15.0, 37.5, 0, 0),
     (13, "MEXICO CITY", "Mexico files complaint over DEA tip line",
-     "Formal protest lodged Friday over the Sinaloa hotline",
+     "The foreign minister lodged the protest with the US ambassador. The DEA line seeks tips on Sinaloa cartel figures.",
      -99.13, 19.43, 0, 0),
     (14, "OTTAWA", "Top court upholds Quebec symbols law",
-     "Religious-symbols ban for public servants largely stands",
+     "The court largely upheld Quebec's ban on religious symbols for public servants, a major test of unity.",
      -75.7, 45.42, -16, -10),
     (15, "JOHANNESBURG", "Purple Group probes EasyEquities cyber incident",
-     "Said Friday: platforms offline, client funds secure",
+     "Access to EasyEquities was restricted as a precaution. The firm says all client funds are accounted for and secure.",
      28.05, -26.2, 0, 0),
     (16, "BEIRUT", "UN force may stay on in south Lebanon",
-     "Proposal underway as the mandate nears its end",
+     "The UN force is set to end a 50-year mission when its mandate expires. The PM says a proposal could keep it on.",
      35.5, 33.89, 12, -12),
+    (17, "BEIJING", "China's industrial profits jump 20.1%",
+     "October profits rose 20.1%, the fastest pace in five months. Electronics profits doubled Jan-Oct; furniture fell 52.4%.",
+     116.4, 39.9, 0, 0),
+    (18, "BAGHDAD", "Trump backs Iraq PM's drive to assert control",
+     "Trump's Friday post backs PM al-Zaidi on state control of all weapons. Iraq says oil smuggling cost it $100bn in 2008-25.",
+     44.37, 33.31, 14, 10),
+]
+
+BRIEFS = [
+    "SERBIA: student movement names a chemistry professor for the presidency ahead of the 27 Dec ballot",
+    "LOS ANGELES: schools block Google's AI search features on student devices",
 ]
 
 TICKER = ("SPAIN VOTES SUNDAY IN A SNAP ELECTION, CONSERVATIVES AHEAD  <>  "
           "OIL HEADS FOR ITS FIRST WEEKLY GAIN IN NOVEMBER ON SUPPLY FEARS  <>  "
-          "RUGBY: FRANCE FACE SOUTH AFRICA IN THE FIRST NATIONS CHAMPIONSHIP FINAL")
+          "RUGBY: FRANCE FACE SOUTH AFRICA IN THE FIRST NATIONS CHAMPIONSHIP FINAL  <>  "
+          "UN WARNS HUNGER WILL DEEPEN ACROSS THE MIDDLE EAST AS WAR, FUEL COSTS AND AID CUTS COLLIDE  <>  "
+          "US EQUITY FUNDS POST THEIR BIGGEST OUTFLOWS IN 11 WEEKS, $30.6BN IN THE WEEK TO 25 NOV")
 
 
 def wrap(draw, text, fnt, max_w):
@@ -188,9 +202,9 @@ def wrap(draw, text, fnt, max_w):
 
 
 def pin(draw, x, y, num):
-    r = 11
+    r = 10
     draw.ellipse([x - r, y - r, x + r, y + r], fill=RED, outline=(255, 255, 255), width=2)
-    f = font(SANS_B, 12 if num < 10 else 10)
+    f = font(SANS_B, 11 if num < 10 else 9)
     t = str(num)
     w_ = draw.textlength(t, font=f)
     draw.text((x - w_ / 2, y - 7), t, font=f, fill=(255, 255, 255))
@@ -201,26 +215,39 @@ def draw_card(draw, x, y, w_, h, story):
     draw.rectangle([x, y, x + w_, y + h], fill=CARD_BG, outline=(196, 188, 168), width=1)
     draw.rectangle([x, y, x + 4, y + h], fill=RED)
     r = 10
-    cx, cy = x + 20, y + 17
+    cx, cy = x + 20, y + 16
     draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=NAVY)
-    f_num = font(SANS_B, 11 if num < 10 else 9)
+    f_num = font(SANS_B, 10 if num < 10 else 9)
     t = str(num)
-    draw.text((cx - draw.textlength(t, font=f_num) / 2, cy - 7), t, font=f_num,
+    draw.text((cx - draw.textlength(t, font=f_num) / 2, cy - 6), t, font=f_num,
               fill=(255, 255, 255))
-    draw.text((x + 38, y + 9), place, font=font(SANS_B, 12), fill=RED)
-    f_head = font(SANS_B, 14)
-    lines = wrap(draw, head, f_head, w_ - 48)[:2]
+    draw.text((x + 38, y + 8), place, font=font(SANS_B, 11), fill=RED)
+    f_head = font(SANS_B, 13)
+    lines = wrap(draw, head, f_head, w_ - 20)[:2]
     ly = y + 27
     for ln in lines:
         draw.text((x + 10, ly), ln, font=f_head, fill=INK)
-        ly += 16
-    f_det = font(SANS, 11)
-    d = detail
-    while draw.textlength(d, font=f_det) > w_ - 20 and " " in d:
-        d = d.rsplit(" ", 1)[0]
-    if d != detail:
-        d = d.rstrip(" ,-") + "..."
-    draw.text((x + 10, y + h - 15), d, font=f_det, fill=GREY)
+        ly += 13
+    f_det = font(SANS, 10)
+    dlines = wrap(draw, detail, f_det, w_ - 20)[:2]
+    dy2 = y + h - 23
+    for ln in dlines:
+        draw.text((x + 10, dy2), ln, font=f_det, fill=GREY)
+        dy2 += 11
+
+
+def draw_briefs(draw, x, y, w_, h):
+    draw.rectangle([x, y, x + w_, y + h], fill=(240, 234, 220),
+                   outline=(196, 188, 168), width=1)
+    draw.rectangle([x, y, x + 4, y + h], fill=NAVY)
+    draw.text((x + 10, y + 6), "IN BRIEF - ALSO ON FRIDAY",
+              font=font(SANS_B, 11), fill=RED)
+    ty = y + 22
+    for b in BRIEFS:
+        for ln in wrap(draw, "- " + b, font(SANS, 10), w_ - 20)[:2]:
+            draw.text((x + 10, ty), ln, font=font(SANS, 10), fill=INK)
+            ty += 11
+        ty += 1
 
 
 def main():
@@ -228,14 +255,14 @@ def main():
     draw = ImageDraw.Draw(img)
 
     # Masthead (fresh name, navy band, gold rule)
-    draw.rectangle([0, 0, W, 100], fill=NAVY)
-    draw.rectangle([0, 100, W, 104], fill=GOLD)
-    draw.text((28, 10), "THE WORLD'S NEWS - ONE PAGE - SIXTEEN STORIES",
+    draw.rectangle([0, 0, W, 92], fill=NAVY)
+    draw.rectangle([0, 92, W, 96], fill=GOLD)
+    draw.text((28, 8), "THE WORLD'S NEWS - ONE PAGE - EIGHTEEN STORIES",
               font=font(SANS_B, 13), fill=(232, 197, 110))
-    draw.text((26, 30), "ONE DAY, ONE WORLD", font=font(SERIF_B, 52),
+    draw.text((26, 26), "ONE DAY, ONE WORLD", font=font(SERIF_B, 46),
               fill=(255, 255, 255))
     # small globe emblem, top right
-    gx, gy, gr = 956, 50, 34
+    gx, gy, gr = 956, 46, 32
     draw.ellipse([gx - gr, gy - gr, gx + gr, gy + gr], outline=(232, 197, 110), width=2)
     draw.ellipse([gx - 13, gy - gr, gx + 13, gy + gr], outline=(232, 197, 110), width=1)
     draw.line([gx - gr, gy, gx + gr, gy], fill=(232, 197, 110), width=1)
@@ -243,15 +270,15 @@ def main():
     draw.line([gx - 30, gy + 18, gx + 30, gy + 18], fill=(232, 197, 110), width=1)
 
     # Date band - the day, big and unmissable
-    draw.rectangle([0, 104, W, 152], fill=RED)
-    f_date = font(SANS_B, 38)
+    draw.rectangle([0, 96, W, 140], fill=RED)
+    f_date = font(SANS_B, 34)
     date_txt = "FRIDAY 27 NOVEMBER 2026"
     dw = draw.textlength(date_txt, font=f_date)
-    draw.text(((W - dw) / 2, 108), date_txt, font=f_date, fill=(255, 255, 255))
-    f_sub = font(SERIF, 15)
+    draw.text(((W - dw) / 2, 101), date_txt, font=f_date, fill=(255, 255, 255))
+    f_sub = font(SERIF, 14)
     sub = "Every story on this page happened, or was first reported, on Friday 27 November 2026"
     sw = draw.textlength(sub, font=f_sub)
-    draw.text(((W - sw) / 2, 156), sub, font=f_sub, fill=INK)
+    draw.text(((W - sw) / 2, 144), sub, font=f_sub, fill=INK)
 
     # World map
     draw.rectangle([MAP_X0, MAP_Y0, MAP_X1, MAP_Y1], fill=MAP_BG,
@@ -279,34 +306,39 @@ def main():
 
     # Lead story bar (story 1)
     lead = STORIES[0]
-    draw.rectangle([12, 480, 1012, 550], fill=NAVY)
-    draw.rectangle([12, 480, 1012, 484], fill=GOLD)
-    draw.text((26, 490), "LEAD STORY  1 - " + lead[1], font=font(SANS_B, 13),
+    draw.rectangle([12, 390, 1012, 456], fill=NAVY)
+    draw.rectangle([12, 390, 1012, 394], fill=GOLD)
+    draw.text((26, 397), "LEAD STORY  1 - " + lead[1], font=font(SANS_B, 13),
               fill=(232, 197, 110))
-    draw.text((26, 506), lead[2], font=font(SERIF_B, 24), fill=(255, 255, 255))
-    draw.text((26, 536), lead[3], font=font(SANS, 12), fill=(206, 216, 232))
+    draw.text((26, 412), lead[2], font=font(SERIF_B, 22), fill=(255, 255, 255))
+    f_lead_det = font(SANS, 11)
+    ly = 438
+    for ln in wrap(draw, lead[3], f_lead_det, 960)[:2]:
+        draw.text((26, ly), ln, font=f_lead_det, fill=(206, 216, 232))
+        ly += 13
 
     # Story grid: stories 2..16, three columns by five rows
     grid = STORIES[1:]
-    gx0, gy0, gw, gh, gap = 12, 558, 329, 77, 6
+    gx0, gy0, gw, gh, gap = 12, 462, 329, 76, 6
     for i, s in enumerate(grid):
         col, row = i % 3, i // 3
         draw_card(draw, gx0 + col * (gw + gap), gy0 + row * (gh + 3), gw, gh, s)
+    draw_briefs(draw, gx0 + 2 * (gw + gap), gy0 + 5 * (gh + 3), gw, gh)
 
     # Ticker
-    draw.rectangle([0, 954, W, 1002], fill=INK)
-    draw.text((16, 958), "ALSO ON FRIDAY 27 NOV 2026:", font=font(SANS_B, 11),
+    draw.rectangle([0, 944, W, 1000], fill=INK)
+    draw.text((16, 948), "ALSO ON FRIDAY 27 NOV 2026:", font=font(SANS_B, 10),
               fill=(232, 197, 110))
     f_tick = font(SANS_B, 11)
-    tlines = wrap(draw, TICKER, f_tick, W - 32)[:2]
-    ty = 973
+    tlines = wrap(draw, TICKER, f_tick, W - 32)[:3]
+    ty = 962
     for ln in tlines:
         draw.text((16, ty), ln, font=f_tick, fill=(255, 255, 255))
         ty += 13
-    f_foot = font(SANS, 11)
-    foot = "One image - 16 stories - drawn from the day's reporting of Friday 27 November 2026"
+    f_foot = font(SANS, 10)
+    foot = "One image - 18 stories - drawn from the day's reporting of Friday 27 November 2026"
     fw = draw.textlength(foot, font=f_foot)
-    draw.text(((W - fw) / 2, 1007), foot, font=f_foot, fill=GREY)
+    draw.text(((W - fw) / 2, 1006), foot, font=f_foot, fill=GREY)
 
     out = os.path.join(HERE, "entry.png")
     img.save(out, optimize=True)
